@@ -1,11 +1,14 @@
 package com.br.lucasthest8ic.easypark.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -34,6 +37,9 @@ public class Estacionamento {
 
     @OneToMany(mappedBy = "estacionamento",
             cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
-    private List<Vaga> vagas;
+    private List<Vaga> vagas = new ArrayList<Vaga>();
 
+    @Column(nullable = false)
+    @Positive
+    private Integer numeroVaga;
 }

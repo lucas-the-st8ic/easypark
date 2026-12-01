@@ -8,7 +8,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="vagas")
+@Table(name = "vagas",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"estacionamento_id",
+                "numero_vaga"}))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -28,9 +30,11 @@ public class Vaga {
     )
     private Integer idVaga;
 
+    @Column(name = "numero_vaga", nullable = false)
+    private Integer numeroVaga;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "estacionamento_id")
+    @JoinColumn(name = "estacionamento_id", nullable = false)
     private Estacionamento estacionamento;
 
     @Enumerated(EnumType.STRING)
